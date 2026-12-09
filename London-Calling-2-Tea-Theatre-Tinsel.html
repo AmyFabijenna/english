@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>London Calling II – Tea, Theatre &amp; Tinsel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F1EA; --card:#FFFFFF; --ink:#1B1B1F; --soft:#5A5866;
+  --sky:#3D5A88; --sky-l:#E4EAF4;
+  --petrol:#1F6B78; --petrol-l:#E0EEF0;
+  --lilac:#5A4878; --lilac-l:#ECE7F3;
+  --berry:#86384F; --berry-l:#F4E5E9;
+  --gold:#B08433; --gold-l:#F6EEDC;
+  --line:#E3DDD3; --accent:var(--sky); --accent-l:var(--sky-l);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Lexend',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.55}
+button{font-family:inherit}
+header.hero{background:linear-gradient(135deg,#2E4470 0%,#4A3E6E 55%,#7A3550 100%);color:#fff;padding:22px 18px 16px;text-align:center}
+.hero h1{margin:0;font-size:clamp(24px,4vw,36px);font-weight:600}
+.hero p{margin:4px auto 0;max-width:760px;font-weight:300;font-size:16px;opacity:.95}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.tbtn{font-size:14px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;transition:.2s}
+.tbtn:hover{background:rgba(255,255,255,.22)}
+.tbtn.on{background:#fff;color:#2E4470;border-color:#fff}
+.sep{width:1px;background:rgba(255,255,255,.35);margin:0 4px}
+nav.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 12px 4px;max-width:1100px;margin:0 auto}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:15px;cursor:pointer;color:var(--ink);transition:.15s}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.extra{background:var(--gold-l);border-color:#E6D4AE}
+.chip.extra.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+main{max-width:980px;margin:0 auto;padding:8px 14px 40px}
+.card{background:var(--card);border-radius:22px;padding:22px 26px;box-shadow:0 2px 14px rgba(40,30,60,.06);margin-bottom:16px}
+.mhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.micon{font-size:34px;width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:var(--accent-l);flex-shrink:0}
+.mhead h2{margin:0;font-size:25px;font-weight:600;color:var(--accent)}
+.mhead p{margin:2px 0 0;color:var(--soft);font-size:16px}
+.tabs{display:flex;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
+.tab{border:none;background:var(--accent-l);color:var(--accent);border-radius:12px;padding:8px 16px;font-size:15px;font-weight:500;cursor:pointer}
+.tab.on{background:var(--accent);color:#fff}
+h3{font-size:19px;font-weight:600;margin:18px 0 8px;color:var(--accent)}
+.notes{list-style:none;padding:0;margin:0}
+.notes li{background:var(--accent-l);border-radius:14px;padding:10px 14px;margin-bottom:8px;font-size:16.5px}
+.dlg{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin:14px 0}
+.dlg-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dlg-top b{font-size:17.5px}
+.scene{color:var(--soft);font-size:14.5px;font-style:italic;margin:2px 0 8px}
+.line{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed #EEE8DE}
+.line:first-of-type{border-top:none}
+.who{flex:0 0 96px;font-size:14px;font-weight:600;color:var(--soft);padding-top:3px}
+.who.you{color:var(--berry)}
+.txt{flex:1}
+.de{display:none;color:var(--soft);font-size:14.5px;margin-top:1px}
+body.showDe .de{display:block}
+.spk{border:none;background:var(--accent-l);color:var(--accent);border-radius:10px;width:34px;height:30px;cursor:pointer;flex-shrink:0;font-size:15px}
+.spk:hover{background:var(--accent);color:#fff}
+.playall{border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:999px;padding:5px 13px;font-size:14px;cursor:pointer}
+.phr{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.ph{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.ph .en{font-weight:500}
+.ph small{display:block;color:var(--soft);font-size:14px}
+/* quiz */
+.qbar{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;color:var(--soft);margin:6px 0 8px;gap:10px;flex-wrap:wrap}
+.prog{flex:1;min-width:120px;height:7px;background:var(--accent-l);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.q{font-size:19.5px;font-weight:500;margin:4px 0 12px}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;border:1.8px solid var(--line);background:#fff;border-radius:14px;padding:11px 15px;font-size:17px;cursor:pointer;transition:.15s;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-l)}
+.opt.ok{background:var(--petrol-l);border-color:var(--petrol);font-weight:500}
+.opt.no{background:var(--berry-l);border-color:var(--berry);opacity:.85;animation:shake .3s}
+.opt:disabled{cursor:default}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{min-height:0;margin-top:10px;border-radius:14px;padding:0;font-size:16px}
+.fb.ok{background:var(--petrol-l);padding:10px 14px;border-left:5px solid var(--petrol)}
+.fb.no{background:var(--berry-l);padding:10px 14px;border-left:5px solid var(--berry)}
+.next{margin-top:10px;border:none;background:var(--accent);color:#fff;border-radius:12px;padding:9px 20px;font-size:16px;cursor:pointer}
+.done{text-align:center;padding:10px}
+.done .big{font-size:40px;font-weight:600;color:var(--accent)}
+/* flip */
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.flip{cursor:pointer;perspective:900px;min-height:150px}
+.flip-in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:16px;padding:14px 16px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+.front{background:var(--gold-l);border:1.5px solid #E6D4AE}
+.front .en{font-weight:500}
+.front small{color:var(--soft);font-size:13px;margin-top:6px}
+.back{background:var(--lilac);color:#fff;transform:rotateY(180deg);font-size:15.5px}
+.back b{color:#F3DDA8}
+/* builder */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.col h4{margin:0 0 6px;font-size:14px;color:var(--soft);font-weight:500}
+.blk{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;margin-bottom:7px;font-size:16px;cursor:pointer}
+.blk.on{background:var(--gold-l);border-color:var(--gold);font-weight:500}
+.result{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#2E4470,#4A3E6E);color:#fff;border-radius:16px;padding:14px 16px;margin-top:10px;font-size:19px}
+.result .spk{background:rgba(255,255,255,.18);color:#fff}
+.bnote{font-size:15px;color:var(--soft);margin:8px 0 0}
+/* roles */
+.role{border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:10px}
+.role b{color:var(--berry)}
+.role ul{margin:6px 0 0;padding-left:20px;font-size:16.5px}
+.role .tip{font-size:14.5px;color:var(--soft);margin-top:6px}
+footer{text-align:center;color:var(--soft);font-size:13.5px;padding:10px 10px 30px}
+@media(max-width:600px){.who{flex-basis:68px;font-size:12.5px}.card{padding:16px 14px}body{font-size:17px}.mhead h2{font-size:21px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>London Calling II · Tea, Theatre &amp; Tinsel</h1>
+  <p>Afternoon tea battles, West End nights, pub quizzes, Christmas crackers and the fine art of complaining politely.</p>
+  <div class="toolbar">
+    <button class="tbtn" id="btnDe">🇩🇪 Deutsch</button>
+    <span class="sep"></span>
+    <button class="tbtn on" id="btnNormal">🔈 Normal</button>
+    <button class="tbtn" id="btnSlow">🐢 Slow</button>
+    <button class="tbtn" id="btnStop">⏹ Stop</button>
+    <span class="sep"></span>
+    <button class="tbtn on" id="mAuto">⚡ Auto-next</button>
+    <button class="tbtn" id="mExpl">📖 Explanation first</button>
+  </div>
+</header>
+
+<nav class="chips" id="chips"></nav>
+<main id="main"></main>
+<footer>🔈 Audio only plays when you click a speaker button.</footer>
+
+<script>
+/* ================= CONTENT ================= */
+const COLORS=[["--sky","--sky-l"],["--petrol","--petrol-l"],["--lilac","--lilac-l"],["--berry","--berry-l"],["--gold","--gold-l"]];
+
+const MODULES=[
+/* ---------- 1 AFTERNOON TEA ---------- */
+{icon:"🫖",title:"The Great Scone Debate",sub:"Afternoon tea – where the British take cream and jam very seriously.",
+notes:[
+"<b>Afternoon tea</b> is a small, elegant meal between 3 and 5 pm: tiny sandwiches (no crusts!), scones with <b>clotted cream</b> and jam, and little cakes. In December, book weeks ahead.",
+"<b>High tea</b> sounds posher, but it was originally a hearty evening meal for working families. Many tourists mix them up – now you won’t.",
+"The national argument: in <b>Devon</b> you put cream first, then jam. In <b>Cornwall</b>, jam first, then cream. People joke that families have stopped speaking over this.",
+"Even the word is a debate: <b>scone</b> rhymes with “gone” for some people and with “bone” for others. Both are correct – and both will be corrected by someone.",
+"<b>Lapsang Souchong</b>, the smoky tea on many British menus, comes from Fujian. A little piece of home on a silver tray."
+],
+dialogues:[
+{title:"Arriving in style",scene:"An elegant hotel tea room in Mayfair, 3 pm.",lines:[
+["Host","Good afternoon. Do you have a reservation?","Guten Tag. Haben Sie reserviert?"],
+["You","Yes, we booked a table for two at three o’clock.","Ja, wir haben einen Tisch für zwei um drei Uhr gebucht."],
+["Host","Lovely. Right this way. Would you like to start with a glass of champagne?","Wunderbar. Hier entlang. Möchten Sie mit einem Glas Champagner beginnen?"],
+["You","Just tea for now, thank you. Champagne at three o’clock feels a little ambitious.","Vorerst nur Tee, danke. Champagner um drei Uhr fühlt sich etwas ehrgeizig an."],
+["Host","Very sensible. We have twelve teas. The Earl Grey is the classic; the Lapsang Souchong is smoky.","Sehr vernünftig. Wir haben zwölf Teesorten. Earl Grey ist der Klassiker, Lapsang Souchong ist rauchig."],
+["You","Lapsang Souchong comes from China, doesn’t it? I’ll have that – it feels like home.","Lapsang Souchong kommt aus China, oder? Den nehme ich – das fühlt sich wie Zuhause an."],
+["Host","Excellent choice. Is there anything you don’t eat?","Ausgezeichnete Wahl. Gibt es etwas, das Sie nicht essen?"],
+["You","No, nothing. But I should warn you: I own a restaurant, so I’m a very critical guest.","Nein, nichts. Aber ich sollte Sie warnen: Ich besitze ein Restaurant, also bin ich ein sehr kritischer Gast."],
+["Host","Then I’ll warn the kitchen.","Dann warne ich die Küche."]
+]},
+{title:"Cream first or jam first?",scene:"The scones arrive. A British friend looks very serious.",lines:[
+["Friend","Careful. How you put cream on your scone says a lot about you.","Vorsicht. Wie du die Sahne auf deinen Scone gibst, sagt viel über dich aus."],
+["You","Really? It’s just cream and jam.","Wirklich? Es ist doch nur Sahne und Marmelade."],
+["Friend","Just cream and jam? In Devon, cream goes first. In Cornwall, jam goes first. People have fallen out over this.","Nur Sahne und Marmelade? In Devon kommt die Sahne zuerst, in Cornwall die Marmelade. Leute haben sich darüber zerstritten."],
+["You","So which side are you on?","Und auf welcher Seite stehst du?"],
+["Friend","I’m from Cornwall. Jam first. Always.","Ich komme aus Cornwall. Marmelade zuerst. Immer."],
+["You","Then I’ll make one of each and stay neutral. Today I’m a diplomat.","Dann mache ich je einen und bleibe neutral. Heute bin ich Diplomatin."],
+["Friend","Very wise. And how do you say it – “scon” or “scone”?","Sehr weise. Und wie sprichst du es aus – „scon“ oder „scone“?"],
+["You","Which one doesn’t start a fight?","Welche Variante fängt keinen Streit an?"],
+["Friend","Neither, I’m afraid.","Keine von beiden, fürchte ich."]
+]}],
+phrases:[
+["We booked a table for two.","Wir haben einen Tisch für zwei gebucht."],
+["Could we have some more hot water, please?","Könnten wir bitte noch heißes Wasser haben?"],
+["Would you mind passing the milk?","Würdest du mir bitte die Milch reichen?"],
+["This is absolutely delicious.","Das ist absolut köstlich."],
+["I couldn’t eat another bite.","Ich bekomme keinen Bissen mehr hinunter."],
+["This is my treat. / This one’s on me.","Ich lade dich ein."],
+["Shall we split the bill?","Sollen wir die Rechnung teilen?"],
+["Would it be possible to box up the rest?","Wäre es möglich, den Rest einzupacken?"],
+["Which side are you on?","Auf welcher Seite stehst du?"],
+["I’d rather stay neutral.","Ich bleibe lieber neutral."]
+],
+quiz:[
+{q:"The waiter asks: “More hot water?” You would like some. The most natural British answer:",o:["Yes, please – that would be lovely.","Yes, I would like that more.","Yes, give me more."],a:0,ex:"“That would be lovely” is the classic polite British yes.",w:{1:"“I would like that more” means you prefer it to something else.",2:"Grammatically fine, but it sounds like an order – too direct for a tea room."}},
+{q:"What is the famous difference between Devon and Cornwall?",o:["Devon: cream first, then jam. Cornwall: jam first, then cream.","Devon: scones with butter. Cornwall: scones without butter.","Devon: tea with milk. Cornwall: tea with lemon."],a:0,ex:"The order of cream and jam is the whole debate.",w:{1:"Butter is not the issue – clotted cream replaces it.",2:"Both regions drink tea with milk. The argument is about the scone."}},
+{q:"Your friend wants to pay for you, but you want to pay. Best sentence:",o:["No, no – this is my treat.","No, no – I invite you.","No, no – I take the bill on me."],a:0,ex:"“It’s my treat” or “This is on me” = Ich lade dich ein.",w:{1:"A direct translation of “Ich lade dich ein”. In English, “invite” is for invitations, not for paying.",2:"Close, but the idiom is “This is on me”, without “take”."}},
+{q:"“I couldn’t eat another bite.” What does it mean?",o:["I’m completely full.","The food isn’t good enough to eat.","The food is too hard to bite."],a:0,ex:"It’s a compliment: you ate so well that there’s no space left.",w:{1:"No criticism here – it means you are full.",2:"“Bite” here means a small piece of food, not the action."}},
+{q:"We ___ a table yesterday, so we don’t need to queue.",o:["booked","have booked","are booking"],a:0,ex:"“Yesterday” = finished time → past simple.",w:{1:"Present perfect can’t be used with “yesterday”.",2:"The booking is finished, not happening now."}},
+{q:"Which tea on a London menu comes from China and tastes smoky?",o:["Lapsang Souchong","Earl Grey","English Breakfast"],a:0,ex:"Lapsang Souchong is smoked over pinewood – originally from Fujian.",w:{1:"Earl Grey is flavoured with bergamot, not smoked.",2:"English Breakfast is a strong black tea blend, not smoky."}},
+{q:"Your friend asks: “Would you mind passing the milk?” You are happy to help. You say:",o:["Not at all – here you go.","Yes, I do – here you go.","Yes, I would – here you go."],a:0,ex:"“Would you mind…?” literally asks “Does it bother you?” – so the friendly answer is “Not at all”.",w:{1:"“Yes, I do” means it bothers you!",2:"“Yes, I would” means you would mind – that sounds unfriendly."}},
+{q:"What was “high tea” originally?",o:["A hearty evening meal for working families","A more formal afternoon tea with champagne","Tea served at the top of tall hotels"],a:0,ex:"High tea was a filling evening meal after work – much less elegant than its name.",w:{1:"That’s what many people think – but the original high tea was simple and filling.",2:"“High” refers to the high dining table, not to tall buildings."}}
+]},
+
+/* ---------- 2 WINTER WONDERLAND ---------- */
+{icon:"⛸️",title:"Ice, Lights & Mulled Wine",sub:"Winter Wonderland in Hyde Park and ice skating at Somerset House.",
+notes:[
+"<b>Winter Wonderland</b> in Hyde Park is a huge Christmas fair: markets, rides, an ice rink, <b>mulled wine</b> (Glühwein) and <b>roasted chestnuts</b>.",
+"At <b>Somerset House</b> you skate in front of a palace-like building – very photogenic. Book a <b>time slot</b> online.",
+"The <b>queue</b> is sacred in Britain. <b>Jumping the queue</b> (sich vordrängen) is one of the worst things you can do.",
+"Shoe sizes are different: EU 37 is about <b>UK 4</b>. Say: “I’m a 37 in European sizes.”",
+"<b>Fancy…?</b> = Would you like…? “Fancy a go on the big wheel?” = Do you want a ride on the Ferris wheel?"
+],
+dialogues:[
+{title:"Skate hire",scene:"At the skate counter, Somerset House.",lines:[
+["Staff","Hiya! What size are you?","Hallo! Welche Größe haben Sie?"],
+["You","I’m a 37 in European sizes. What’s that in UK sizes?","Ich habe 37 in europäischen Größen. Was ist das in britischen Größen?"],
+["Staff","That’s a four. Here you go. First time on the ice?","Das ist eine Vier. Bitte schön. Zum ersten Mal auf dem Eis?"],
+["You","Second time. The first time, the ice won.","Zum zweiten Mal. Beim ersten Mal hat das Eis gewonnen."],
+["Staff","Ha! Hold the rail until you feel confident, and bend your knees a little.","Ha! Halten Sie sich am Geländer fest, bis Sie sich sicher fühlen, und beugen Sie die Knie ein bisschen."],
+["You","Bend the knees, hold the rail, keep my dignity. Got it.","Knie beugen, Geländer halten, Würde bewahren. Verstanden."]
+]},
+{title:"A helping hand",scene:"On the ice. You lose your balance – and a stranger comes over.",lines:[
+["Stranger","Oh! Are you all right? That looked painful.","Oh! Alles in Ordnung? Das sah schmerzhaft aus."],
+["You","I’m fine, thanks. Only my pride is hurt.","Mir geht’s gut, danke. Nur mein Stolz ist verletzt."],
+["Stranger","Here, hold on to my arm. If we fall, at least we fall together.","Hier, halten Sie sich an meinem Arm fest. Wenn wir fallen, dann wenigstens zusammen."],
+["You","That’s very generous of you. Do you come here often?","Das ist sehr großzügig von Ihnen. Kommen Sie oft hierher?"],
+["Stranger","Every December. I’m still not good at it – I just fall more elegantly now.","Jeden Dezember. Ich kann es immer noch nicht gut – ich falle jetzt nur eleganter."],
+["You","That’s my goal for today: to fall elegantly.","Das ist mein Ziel für heute: elegant zu fallen."]
+]},
+{title:"The mulled wine queue",scene:"Winter Wonderland, a very long queue.",lines:[
+["Man","Sorry, is this the queue for the mulled wine?","Entschuldigung, ist das die Schlange für den Glühwein?"],
+["You","Yes, it is. The end is just behind me.","Ja. Das Ende ist gleich hinter mir."],
+["Man","Is it worth the wait?","Lohnt sich das Warten?"],
+["You","People say it’s the best in the park. I’ll tell you in twenty minutes.","Man sagt, er ist der beste im Park. Ich sage es Ihnen in zwanzig Minuten."],
+["Man","Fair enough. Fancy a go on the big wheel afterwards? It’s got the best view.","Fair. Lust, danach aufs Riesenrad zu gehen? Da hat man die beste Aussicht."],
+["You","Maybe – but only if my hands stop shaking. It’s freezing!","Vielleicht – aber nur, wenn meine Hände aufhören zu zittern. Es ist eiskalt!"]
+]}],
+phrases:[
+["I’m a 37 in European sizes.","Ich habe Größe 37 (EU)."],
+["Hold on to the rail.","Halten Sie sich am Geländer fest."],
+["Only my pride is hurt.","Nur mein Stolz ist verletzt."],
+["Is this the queue for…?","Ist das die Schlange für …?"],
+["Is it worth the wait?","Lohnt sich das Warten?"],
+["Fancy a go on the big wheel?","Lust auf eine Fahrt mit dem Riesenrad?"],
+["It’s absolutely freezing!","Es ist eiskalt!"],
+["Mind your step – it’s slippery.","Vorsicht, es ist rutschig."],
+["Let’s grab some roasted chestnuts.","Holen wir uns geröstete Kastanien."]
+],
+quiz:[
+{q:"Your shoe size is EU 37. The staff ask: “What size are you?” Natural answer:",o:["I’m a 37 in European sizes.","I have size 37 in European.","I wear the 37 European."],a:0,ex:"In English you “are” a size: “I’m a 37 / I’m a four.”",w:{1:"German structure (“Ich habe Größe …”). English uses “I’m a …”.",2:"“Wear” is possible, but without “the”: “I wear a 37”."}},
+{q:"“The first time, the ice won.” What does the speaker mean?",o:["She fell over on the ice.","She won a skating competition.","The ice was too thin to skate on."],a:0,ex:"A funny way of saying: I fell. The ice was stronger than me.",w:{1:"She didn’t win – the ice did.",2:"Nothing about thin ice – it’s a joke about falling."}},
+{q:"Someone asks: “Sorry, is this the queue for the mulled wine?” It is. You answer:",o:["Yes, it is – the end is just behind me.","Yes, this is – you must stand at the back.","Yes – please go in front of me."],a:0,ex:"Short answer “Yes, it is” + helpful information. Friendly and natural.",w:{1:"Short answers use “it”: “Yes, it is.” And “you must” sounds like an order.",2:"Very kind, but in Britain nobody expects you to give away your place."}},
+{q:"Mulled wine is red wine ___ with spices.",o:["heated","heating","heats"],a:0,ex:"Past participle (passive meaning): the wine is heated.",w:{1:"“Heating” would mean the wine heats something else.",2:"“Heats” is a verb form – the sentence already has “is”."}},
+{q:"After a fall: “Are you all right?” A light, natural answer:",o:["I’m fine – only my pride is hurt.","I’m fine – only my proud is hurt.","I’m fine – only my pride is hurted."],a:0,ex:"“Pride” is the noun (Stolz). “Hurt – hurt – hurt” is irregular.",w:{1:"“Proud” is the adjective. You need the noun: pride.",2:"Irregular verb: hurt – hurt – hurt. “Hurted” does not exist."}},
+{q:"What does “jump the queue” mean?",o:["Go in front of people who were there before you","Leave the queue because it is too long","Wait in two queues at the same time"],a:0,ex:"Sich vordrängen – a serious crime in British eyes!",w:{1:"Leaving the queue is “giving up”, not jumping.",2:"That would be clever, but it’s not what the idiom means."}},
+{q:"“Fancy a go on the big wheel?” means:",o:["Would you like to ride the big wheel?","Do you think the big wheel is fancy?","Shall we go and look at the big wheel?"],a:0,ex:"Fancy…? = Would you like…? / a go = a turn, a ride.",w:{1:"Here “fancy” is a verb meaning “want”, not the adjective “elegant”.",2:"“A go” means a turn – you ride, not just look."}},
+{q:"Hold the rail ___ you feel confident.",o:["until","by","since"],a:0,ex:"“Until” = bis (time).",w:{1:"“By” is used with a point in time (by five o’clock), not with a sentence.",2:"“Since” looks back to a starting point in the past."}}
+]},
+
+/* ---------- 3 WEST END ---------- */
+{icon:"🎭",title:"A Night in the West End",sub:"Tickets, interval ice cream and talking about a show like a critic.",
+notes:[
+"The <b>West End</b> is London’s theatre district – musicals and plays every night. A <b>matinee</b> is an afternoon performance, often cheaper.",
+"Seats: <b>stalls</b> (Parkett, downstairs), <b>dress circle</b> (1st balcony), <b>upper circle</b> (higher, cheaper). <b>Restricted view</b> = something blocks part of the stage.",
+"The break is the <b>interval</b> (US: intermission). Buying a small tub of ice cream in the interval is a lovely British tradition.",
+"Actors believe “Good luck!” brings bad luck. Say <b>“Break a leg!”</b> instead.",
+"Opinions with style: <b>I was blown away</b> (= fantastic) · <b>It grew on me</b> (= I liked it more and more) · <b>It didn’t quite work for me</b> (= polite “I didn’t like it”)."
+],
+dialogues:[
+{title:"At the box office",scene:"Late afternoon, a famous theatre on Shaftesbury Avenue.",lines:[
+["Clerk","Hello, how can I help?","Hallo, wie kann ich helfen?"],
+["You","Have you got any tickets left for tonight?","Haben Sie noch Karten für heute Abend?"],
+["Clerk","Only a few. Two in the upper circle, or one restricted view seat in the stalls.","Nur wenige. Zwei im zweiten Rang oder einen Platz mit eingeschränkter Sicht im Parkett."],
+["You","Restricted view? How restricted?","Eingeschränkte Sicht? Wie eingeschränkt?"],
+["Clerk","There’s a pillar. You’ll see about eighty percent of the stage.","Da ist eine Säule. Sie sehen etwa achtzig Prozent der Bühne."],
+["You","Then I hope the ticket is eighty percent of the price.","Dann hoffe ich, dass die Karte achtzig Prozent des Preises kostet."],
+["Clerk","Even better – it’s half price.","Noch besser – sie kostet die Hälfte."],
+["You","Then the pillar and I will become good friends. I’ll take it.","Dann werden die Säule und ich gute Freunde. Ich nehme sie."]
+]},
+{title:"Interval talk",scene:"The lights go on. Your neighbour turns to you with an ice cream.",lines:[
+["Neighbour","So, what do you think so far?","Und, wie finden Sie es bis jetzt?"],
+["You","The singing is wonderful, but the story is a little slow, to be honest.","Der Gesang ist wunderbar, aber die Geschichte ist ehrlich gesagt etwas langsam."],
+["Neighbour","Wait for the second half. It gets much better.","Warten Sie auf die zweite Hälfte. Sie wird viel besser."],
+["You","No spoilers, please! I want to be surprised.","Bitte nicht verraten! Ich will überrascht werden."],
+["Neighbour","My lips are sealed. Is this your first West End show?","Meine Lippen sind versiegelt. Ist das Ihre erste West-End-Show?"],
+["You","Yes. At home I’m usually the one in the kitchen while others have fun. Tonight it’s my turn.","Ja. Zu Hause bin ich meistens die in der Küche, während andere Spaß haben. Heute bin ich dran."],
+["Neighbour","Well deserved, then. Enjoy!","Dann ist es wohlverdient. Viel Spaß!"]
+]}],
+phrases:[
+["Have you got any tickets left for tonight?","Haben Sie noch Karten für heute Abend?"],
+["Are there any cheaper seats?","Gibt es günstigere Plätze?"],
+["Where’s the cloakroom?","Wo ist die Garderobe?"],
+["What do you think so far?","Wie finden Sie es bis jetzt?"],
+["I was absolutely blown away.","Ich war total begeistert."],
+["It grew on me.","Es hat mir immer besser gefallen."],
+["It didn’t quite work for me.","Es hat mich nicht ganz überzeugt."],
+["No spoilers, please!","Bitte nichts verraten!"],
+["My lips are sealed.","Ich schweige wie ein Grab."],
+["Break a leg!","Toi, toi, toi!"]
+],
+quiz:[
+{q:"An afternoon performance is called a…",o:["matinee","premiere","rehearsal"],a:0,ex:"Matinee = afternoon show, often cheaper.",w:{1:"A premiere is the very first performance of a new show.",2:"A rehearsal is practice before the real show (Probe)."}},
+{q:"In British English, the break in the middle of a show is the…",o:["interval","intermission","pause"],a:0,ex:"British: interval. American: intermission.",w:{1:"Correct in American English – in London you’ll hear “interval”.",2:"“Pause” is a short stop, not the name of the theatre break."}},
+{q:"Actors think “Good luck!” brings bad luck. What do they say instead?",o:["Break a leg!","Fingers crossed!","Knock on wood!"],a:0,ex:"“Break a leg!” = Toi, toi, toi! – only in the theatre world.",w:{1:"“Fingers crossed” is a general wish for luck, not the theatre tradition.",2:"“Knock on wood” protects your luck – not the theatre phrase."}},
+{q:"Seats high up at the top of the theatre, often among the cheapest, are in the…",o:["upper circle","stalls","dress circle"],a:0,ex:"Upper circle = higher balcony.",w:{1:"Stalls are downstairs, close to the stage – usually expensive.",2:"Dress circle is the first balcony, quite expensive."}},
+{q:"You loved the show. The strongest expression:",o:["I was blown away.","It was quite nice.","It grew on me."],a:0,ex:"“Blown away” = absolutely amazed.",w:{1:"“Quite nice” is lukewarm in British English.",2:"“It grew on me” means you liked it slowly, more and more."}},
+{q:"“It didn’t quite work for me” politely means:",o:["I didn’t really like it.","I couldn’t see the stage.","I didn’t have to pay for it."],a:0,ex:"A soft British way to say: not my thing.",w:{1:"Nothing about the view – it’s an opinion.",2:"“Work for me” is about liking it, not about money."}},
+{q:"If the second half is as good as the first, I ___ come again.",o:["will","would","am"],a:0,ex:"First conditional: If + present, will + verb.",w:{1:"“Would” belongs to the second conditional (If it were…).",2:"“Am come” is not a correct verb form."}},
+{q:"A ticket with “restricted view” means:",o:["Something, e.g. a pillar, blocks part of the stage.","The seat is only for VIP guests.","You may not take photos from this seat."],a:0,ex:"You see most – but not all – of the stage. That’s why it’s cheaper.",w:{1:"VIP seats are the opposite – the best view.",2:"Photos are usually not allowed anywhere in the show."}}
+]},
+
+/* ---------- 4 PUB QUIZ ---------- */
+{icon:"🍺",title:"Pub Quiz Night",sub:"Join a team of locals, be the food expert – and win.",
+notes:[
+"A <b>pub quiz</b> is a weekly evening game in a pub: teams of 4–6, a <b>quizmaster</b>, several <b>rounds</b> (general knowledge, music, pictures).",
+"Teams invent funny names. Puns are very popular.",
+"<b>It’s my round</b> = I’m buying the next drinks for the group. In Britain people take turns – remember whose round it is!",
+"Showing how sure you are: <b>It might be…</b> (50%) · <b>I’d say it’s probably…</b> (70%) · <b>I’m positive</b> / <b>I’d bet my restaurant on it</b> (100%).",
+"At the end of this module: a real mini pub quiz with eight questions. Ready?"
+],
+dialogues:[
+{title:"The invitation",scene:"A cosy pub in Islington, Tuesday evening.",lines:[
+["Local","Excuse me – we’re one short for the quiz. Fancy joining our team?","Entschuldigung – uns fehlt eine Person fürs Quiz. Lust, unserem Team beizutreten?"],
+["You","I’d love to! But I’m not sure I’ll be much help with British pop music.","Sehr gerne! Aber bei britischer Popmusik bin ich wahrscheinlich keine große Hilfe."],
+["Local","Do you know anything about food?","Kennst du dich mit Essen aus?"],
+["You","I run a restaurant. Food is my specialist subject.","Ich führe ein Restaurant. Essen ist mein Spezialgebiet."],
+["Local","Then you’re our secret weapon! We need a team name.","Dann bist du unsere Geheimwaffe! Wir brauchen einen Teamnamen."],
+["You","How about “The Dumpling Gang”?","Wie wäre es mit „The Dumpling Gang“?"],
+["Local","Brilliant. I’ll write it down. And it’s my round – what are you drinking?","Genial. Ich schreibe es auf. Und ich bin mit der Runde dran – was trinkst du?"]
+]},
+{title:"Question five",scene:"The quizmaster takes the microphone.",lines:[
+["Quizmaster","Question five: which country gave the world tea?","Frage fünf: Welches Land hat der Welt den Tee geschenkt?"],
+["Local","Hmm. India? It might be India…","Hmm. Indien? Es könnte Indien sein …"],
+["You","(whispering) It’s China. I’d bet my restaurant on it.","(flüsternd) Es ist China. Darauf verwette ich mein Restaurant."],
+["Local","Are you sure?","Bist du sicher?"],
+["You","I’ve been preparing for this question my whole life.","Auf diese Frage bereite ich mich mein ganzes Leben lang vor."],
+["Quizmaster","And the winners tonight, by one point… The Dumpling Gang!","Und die Sieger heute Abend, mit einem Punkt Vorsprung … The Dumpling Gang!"],
+["Local","Not bad for a first night, eh?","Nicht schlecht für den ersten Abend, was?"]
+]}],
+phrases:[
+["Fancy joining our team?","Lust, in unserem Team mitzumachen?"],
+["We’re one short.","Uns fehlt eine Person."],
+["Food is my specialist subject.","Essen ist mein Spezialgebiet."],
+["It’s my round.","Ich bin mit der Runde dran (ich zahle)."],
+["It might be… / I’d say it’s probably…","Es könnte … sein / Ich würde sagen, wahrscheinlich …"],
+["I’m positive.","Ich bin mir absolut sicher."],
+["Let’s have a guess.","Raten wir einfach."],
+["It’s on the tip of my tongue!","Es liegt mir auf der Zunge!"],
+["We won by one point.","Wir haben mit einem Punkt Vorsprung gewonnen."]
+],
+quiz:[
+{q:"“We’re one short for the quiz” means:",o:["We need one more person.","We have one question left.","We are one point behind."],a:0,ex:"One short = one person is missing.",w:{1:"It’s about people, not questions.",2:"Points behind would be “We’re one point down”."}},
+{q:"“Fancy joining our team?” – You want to join. Best answer:",o:["I’d love to!","Yes, I would love.","Yes, I join."],a:0,ex:"“I’d love to” – the “to” is necessary at the end.",w:{1:"“Love” needs an object or “to”: I’d love to.",2:"Too short and the tense doesn’t fit – sounds like a translation."}},
+{q:"Your new friend says: “It’s my round.” This means:",o:["I’m buying the next drinks for everyone.","It’s my turn to answer the question.","I won this round of the quiz."],a:0,ex:"A round of drinks – a key British pub tradition.",w:{1:"Turns to answer are not called “my round”.",2:"Winning a round would be “We won this round”."}},
+{q:"“Your specialist subject” is:",o:["the topic you know best","your job title","the subject you studied at school"],a:0,ex:"Your expert topic – in a quiz, your secret strength.",w:{1:"A job title is e.g. “restaurant owner”.",2:"It can be anything you know well, not just a school subject."}},
+{q:"Which sentence shows you are 100% sure?",o:["I’d bet my restaurant on it.","I’d say it’s probably China.","It might be China."],a:0,ex:"“I’d bet … on it” = absolutely certain.",w:{1:"“Probably” = about 70%.",2:"“Might” = maybe, 50% or less."}},
+{q:"London’s underground railway ___ in 1863.",o:["opened","has opened","was opening"],a:0,ex:"Finished time (1863) → past simple.",w:{1:"Present perfect doesn’t go with a year in the past.",2:"Past continuous is for an action in progress, not a single event."}},
+{q:"To “have a guess” means:",o:["to try an answer without being sure","to copy another team’s answer","to ask the quizmaster for help"],a:0,ex:"Raten – and sometimes it works!",w:{1:"Copying is cheating – very un-British!",2:"Asking for help is not guessing."}},
+{q:"Your team came second. A modest British comment:",o:["Not bad at all!","We are the losers.","Second is nothing."],a:0,ex:"British understatement: “not bad at all” = actually pretty good.",w:{1:"Too negative – the British would never say that about second place.",2:"Sounds harsh. Brits prefer to sound cheerful and modest."}},
+{q:"🏆 Real quiz: “Big Ben” is the name of…",o:["the great bell inside the clock tower","the whole Houses of Parliament","the clock’s minute hand"],a:0,ex:"Big Ben is the bell. The tower is called Elizabeth Tower.",w:{1:"The building is the Palace of Westminster.",2:"No – Big Ben is the huge bell."}},
+{q:"🏆 Real quiz: London’s first underground line opened in…",o:["1863","1913","1963"],a:0,ex:"1863 – the oldest underground railway in the world.",w:{1:"Fifty years too late!",2:"A hundred years too late!"}},
+{q:"🏆 Real quiz: How many official time zones does China use?",o:["one","three","five"],a:0,ex:"Just one – Beijing time – even though China is huge.",w:{1:"Geographically it could be more, but officially it’s one.",2:"Officially there is only one."}},
+{q:"🏆 Real quiz: Ben Nevis, the highest mountain in the UK, is in…",o:["Scotland","Wales","England"],a:0,ex:"Ben Nevis is in the Scottish Highlands (1,345 m).",w:{1:"Wales’ highest is Snowdon (Yr Wyddfa).",2:"England’s highest is Scafell Pike."}},
+{q:"🏆 Real quiz: The river that flows through London is the…",o:["Thames","Severn","Avon"],a:0,ex:"The Thames (pronounced “Temz”).",w:{1:"The Severn is the UK’s longest river, but not in London.",2:"The Avon flows through Stratford and Bath."}},
+{q:"🏆 Real quiz: The King’s official London residence is…",o:["Buckingham Palace","Windsor Castle","Kensington Palace"],a:0,ex:"Buckingham Palace is the official London residence of the monarch.",w:{1:"Windsor Castle is outside London.",2:"Kensington Palace is home to other royals."}},
+{q:"🏆 Real quiz: Tea became popular in Britain in the…",o:["1600s","1400s","1800s"],a:0,ex:"In the 17th century – helped by a queen who loved it.",w:{1:"Too early – Britain didn’t know tea yet.",2:"By then it was already the national drink."}},
+{q:"🏆 Real quiz: What do many British children leave out for Father Christmas?",o:["a mince pie and a glass of sherry or milk","a bowl of rice and green tea","biscuits and hot chocolate"],a:0,ex:"Mince pie and sherry (or milk) – plus a carrot for the reindeer!",w:{1:"Not the British tradition.",2:"Close – American children leave cookies and milk."}}
+]},
+
+/* ---------- 5 CHRISTMAS INVITATION ---------- */
+{icon:"🎄",title:"Invited for Christmas",sub:"A British Christmas dinner: crackers, paper crowns and terrible jokes.",
+notes:[
+"Bring a small gift for the host: chocolates, a bottle of wine, flowers – or something from home, like good tea.",
+"<b>Christmas crackers</b>: two people pull, BANG! Inside: a <b>paper crown</b>, a tiny toy and a <b>terrible joke</b>. Wearing the crown is compulsory – even for serious people.",
+"Christmas dinner: roast turkey, roast potatoes, <b>pigs in blankets</b> (little sausages wrapped in bacon), Brussels sprouts (loved or hated) and <b>Christmas pudding</b>, sometimes set on fire.",
+"<b>Secret Santa</b>: everyone draws one name and secretly buys that person a small gift.",
+"A <b>toast</b> (Trinkspruch): “I’d like to propose a toast to…” – everybody raises their glass and says “Cheers!”"
+],
+dialogues:[
+{title:"Arrival",scene:"Christmas Day, a red front door in North London.",lines:[
+["Host","Come in, come in! You must be freezing.","Komm rein, komm rein! Du musst ja erfrieren."],
+["You","Thank you for having me. I brought a little something – jasmine tea from my favourite shop.","Danke für die Einladung. Ich habe eine Kleinigkeit mitgebracht – Jasmintee aus meinem Lieblingsgeschäft."],
+["Host","Oh, you shouldn’t have! It smells wonderful.","Oh, das wäre doch nicht nötig gewesen! Er duftet wunderbar."],
+["You","In China we never arrive with empty hands.","In China kommen wir nie mit leeren Händen."],
+["Host","And in Britain we never let a guest leave hungry. Consider yourself warned.","Und in Großbritannien lassen wir nie einen Gast hungrig gehen. Du bist gewarnt."],
+["You","Challenge accepted.","Herausforderung angenommen."]
+]},
+{title:"Crackers and crowns",scene:"Everyone sits down. Each plate has a colourful cracker.",lines:[
+["Neighbour","Pull a cracker with me! One, two, three…","Zieh mit mir an einem Cracker! Eins, zwei, drei …"],
+["You","Oh! What’s this – a paper crown?","Oh! Was ist das – eine Papierkrone?"],
+["Neighbour","You have to wear it. It’s the law.","Du musst sie tragen. Das ist Gesetz."],
+["You","And is it also the law to read the joke?","Und ist es auch Gesetz, den Witz vorzulesen?"],
+["Neighbour","Absolutely. Read it out!","Unbedingt. Lies ihn vor!"],
+["You","“What do you call a deer with no eyes?” … “No idea!”","„Wie nennt man ein Reh ohne Augen?“ … „No idea!“ (klingt wie „no-eye deer“)"],
+["Neighbour","(groans) Perfect. The worse the joke, the better the cracker.","(stöhnt) Perfekt. Je schlechter der Witz, desto besser der Cracker."]
+]},
+{title:"Compliments and a toast",scene:"After the main course.",lines:[
+["Host","Did you enjoy the turkey?","Hat dir der Truthahn geschmeckt?"],
+["You","It was perfectly cooked – and I say that as a professional.","Er war perfekt gegart – und das sage ich als Profi."],
+["Host","High praise! I might frame that.","Großes Lob! Das rahme ich mir vielleicht ein."],
+["You","May I say a few words? I’d like to propose a toast: to new friends, good food – and to whoever invented roast potatoes.","Darf ich ein paar Worte sagen? Ich möchte einen Trinkspruch ausbringen: auf neue Freunde, gutes Essen – und auf den Erfinder der Bratkartoffeln."],
+["Everyone","Cheers!","Prost!"]
+]}],
+phrases:[
+["Thank you for having me.","Danke für die Einladung."],
+["I brought a little something.","Ich habe eine Kleinigkeit mitgebracht."],
+["Oh, you shouldn’t have!","Das wäre doch nicht nötig gewesen!"],
+["Could you pass the gravy, please?","Könntest du mir bitte die Soße reichen?"],
+["It was perfectly cooked.","Es war perfekt zubereitet."],
+["I’d like to propose a toast to…","Ich möchte einen Toast ausbringen auf …"],
+["Could I have the recipe?","Könnte ich das Rezept haben?"],
+["Merry Christmas to you and your family!","Frohe Weihnachten dir und deiner Familie!"],
+["I’d better be going – thank you for a wonderful evening.","Ich sollte langsam gehen – danke für den wunderbaren Abend."]
+],
+quiz:[
+{q:"You arrive at a British home for dinner. A polite first sentence:",o:["Thank you for having me.","Thank you that I can come.","Thank you for taking me."],a:0,ex:"“Thank you for having me” – the classic guest sentence.",w:{1:"A German structure (“Danke, dass ich kommen darf”). English: Thank you for having me.",2:"“Taking me” sounds like someone gave you a lift."}},
+{q:"You give a gift and the host says: “Oh, you shouldn’t have!” This means:",o:["Thank you – how kind!","You weren’t allowed to bring that.","I don’t really like gifts."],a:0,ex:"A warm, modest thank-you – not a criticism.",w:{1:"The literal meaning is misleading – it’s pure politeness.",2:"Quite the opposite – the host is pleased."}},
+{q:"What is inside a Christmas cracker?",o:["a paper crown, a small toy and a joke","a cookie with a written message","chocolate coins and a candle"],a:0,ex:"Crown + toy + joke – plus the bang!",w:{1:"That’s a fortune cookie, not a cracker.",2:"Chocolate coins are a Christmas treat, but not in crackers."}},
+{q:"The cracker joke is terrible. What do British people traditionally do?",o:["groan and laugh anyway","clap politely","ask for a better joke"],a:0,ex:"The groan is part of the fun – bad jokes are the tradition.",w:{1:"No applause – a loud groan is the correct reaction.",2:"Nobody expects a good cracker joke!"}},
+{q:"“Pigs in blankets” are…",o:["small sausages wrapped in bacon","pork dumplings","pork belly with cabbage"],a:0,ex:"Tiny sausages in bacon “blankets” – a Christmas favourite.",w:{1:"Dumplings would be in your restaurant, not on a British Christmas table!",2:"No cabbage – the “blanket” is bacon."}},
+{q:"Which sentence correctly starts a toast?",o:["I’d like to propose a toast to our host.","I’d like to make a toast bread for our host.","I’d like to toast on our host."],a:0,ex:"Propose a toast TO someone.",w:{1:"“Toast bread” is breakfast, not a speech!",2:"The verb “toast” takes a direct object: “Let’s toast our host” – no “on”."}},
+{q:"If I ___ the recipe, I’ll cook it in my restaurant.",o:["get","will get","got"],a:0,ex:"First conditional: If + present simple, will + verb.",w:{1:"No “will” in the if-part.",2:"“Got” would need “would” in the second part."}},
+{q:"“Secret Santa” means:",o:["everyone secretly buys a gift for one person whose name they drew","Father Christmas visits the house secretly at night","you keep your own present a secret until New Year"],a:0,ex:"A gift exchange with drawn names – popular at work and with friends.",w:{1:"That’s just Father Christmas – nothing secret about the game.",2:"It’s about giving to one chosen person."}}
+]},
+
+/* ---------- 6 TALK ABOUT YOURSELF ---------- */
+{icon:"💼",title:"Tell Your Story Like a Pro",sub:"“What do you do?” – answer with charm, wit and real substance.",
+notes:[
+"<b>What do you do?</b> = What’s your job? (Not: What are you doing right now?)",
+"A title is boring. A short story is memorable. Use: <b>I run…</b> · <b>What I love about it is…</b> · <b>The hardest part is…</b> · <b>People are often surprised that…</b>",
+"<b>I used to…</b> = früher habe ich … (and now I don’t): “I used to cook every day; now I mostly manage.”",
+"Big thoughts, simple words: you don’t need difficult vocabulary to say something intelligent. A clear opinion and one good comparison are enough.",
+"China has <b>eight great culinary traditions</b> – Sichuan, Cantonese, Shandong and more. A perfect fact to impress food lovers."
+],
+dialogues:[
+{title:"So, what do you do?",scene:"At a Christmas party. A guest starts a conversation.",lines:[
+["Guest","So, what do you do?","Und, was machst du beruflich?"],
+["You","I run a Chinese restaurant in Austria – in Graz.","Ich führe ein chinesisches Restaurant in Österreich – in Graz."],
+["Guest","Austria! How did you end up there?","Österreich! Wie bist du dort gelandet?"],
+["You","Long story. The short version: an adventure that turned into a business.","Lange Geschichte. Die Kurzfassung: ein Abenteuer, aus dem ein Geschäft wurde."],
+["Guest","And is it hard, running a restaurant?","Und ist es schwer, ein Restaurant zu führen?"],
+["You","It’s like having a baby that never sleeps. But when guests leave happy, it’s worth every minute.","Es ist wie ein Baby, das nie schläft. Aber wenn die Gäste glücklich gehen, ist es jede Minute wert."],
+["Guest","Do you still cook yourself?","Kochst du noch selbst?"],
+["You","I used to cook every day. Now I mostly manage – but I still taste everything. Nobody gets past me.","Früher habe ich jeden Tag gekocht. Jetzt leite ich hauptsächlich – aber ich koste noch alles. An mir kommt keiner vorbei."]
+]},
+{title:"Is it the same as in China?",scene:"The conversation continues.",lines:[
+["Guest","Is Chinese food in Austria the same as in China?","Ist chinesisches Essen in Österreich so wie in China?"],
+["You","Not exactly. Every country adapts it. In Austria, guests love sweet and sour.","Nicht ganz. Jedes Land passt es an. In Österreich lieben die Gäste süß-sauer."],
+["Guest","And in China?","Und in China?"],
+["You","China has eight great cooking traditions, and most of them aren’t sweet at all. Sichuan food, for example, is spicy and numbing.","China hat acht große Küchentraditionen, und die meisten sind gar nicht süß. Die Sichuan-Küche zum Beispiel ist scharf und betäubend."],
+["Guest","Numbing? That sounds dangerous.","Betäubend? Das klingt gefährlich."],
+["You","Only for your lips. Your heart will be very happy.","Nur für deine Lippen. Dein Herz wird sehr glücklich sein."],
+["Guest","Have you tried Chinatown here in London?","Hast du Chinatown hier in London probiert?"],
+["You","Yes. To be honest, some of it was excellent – and some of it was… creative.","Ja. Ehrlich gesagt war einiges ausgezeichnet – und einiges … kreativ."],
+["Guest","What a diplomatic answer!","Was für eine diplomatische Antwort!"],
+["You","In my job, you learn diplomacy very quickly.","In meinem Beruf lernt man Diplomatie sehr schnell."]
+]}],
+phrases:[
+["I run a restaurant.","Ich führe ein Restaurant."],
+["What I love about it is…","Was ich daran liebe, ist …"],
+["The hardest part is…","Das Schwierigste ist …"],
+["People are often surprised that…","Die Leute sind oft überrascht, dass …"],
+["I used to…, but now I…","Früher habe ich …, aber jetzt …"],
+["Long story short…","Um es kurz zu machen …"],
+["To be honest, …","Ehrlich gesagt …"],
+["It depends on…","Es kommt darauf an …"],
+["It’s worth every minute.","Es ist jede Minute wert."],
+["How did you end up in…?","Wie bist du in … gelandet?"]
+],
+quiz:[
+{q:"“What do you do?” asks about…",o:["your job","what you are doing right now","your hobbies"],a:0,ex:"What do you do? = What’s your job?",w:{1:"That would be “What are you doing?” (present continuous).",2:"Hobbies: “What do you do in your free time?”"}},
+{q:"Best way to say you own and manage a restaurant:",o:["I run a restaurant.","I lead a restaurant.","I make a restaurant."],a:0,ex:"“Run” a business = führen, leiten.",w:{1:"“Lead” is a translation of “führen” – but we say “run” for businesses.",2:"“Make” a restaurant sounds like you built it."}},
+{q:"“How did you end up in Austria?” means:",o:["How did you come to live in Austria?","When will your time in Austria end?","Where in Austria do you live?"],a:0,ex:"End up = finally arrive somewhere, often unplanned.",w:{1:"“End up” is not about the end of your stay.",2:"That would be “Where in Austria…?”"}},
+{q:"I ___ every day, but now I mostly manage.",o:["used to cook","use to cook","was used to cook"],a:0,ex:"used to + verb = früher (now not anymore).",w:{1:"In positive sentences it’s “used to” with -d.",2:"“Be used to” means “be accustomed to” and needs -ing."}},
+{q:"You want to give an honest but kind opinion. Start with:",o:["To be honest, …","Honestly said, …","For honesty, …"],a:0,ex:"“To be honest” = ehrlich gesagt.",w:{1:"A direct translation of “ehrlich gesagt” – not natural in English.",2:"Not an English expression."}},
+{q:"“It’s like having a baby that never sleeps.” What does she mean about her restaurant?",o:["It needs her attention all the time.","It is still very new and small.","It is very loud at night."],a:0,ex:"A comparison: the restaurant never stops needing her.",w:{1:"The comparison is about constant care, not size.",2:"It’s about attention, not noise."}},
+{q:"“Nobody gets past me” means:",o:["I check everything carefully.","No one can enter my restaurant.","I am always first in the queue."],a:0,ex:"Nothing leaves the kitchen without her approval.",w:{1:"Taken literally – but here it means quality control.",2:"Nothing to do with queues."}},
+{q:"People often ___ surprised when I say I live in Austria.",o:["are","is","have"],a:0,ex:"“People” is plural → are.",w:{1:"“People” is plural, not singular.",2:"Be surprised – not have surprised."}}
+]},
+
+/* ---------- 7 COMPLAINING ---------- */
+{icon:"🙃",title:"Complaining the British Way",sub:"How to say “This is a disaster” while sounding perfectly charming.",
+notes:[
+"British people complain <b>softly</b>: they start with an apology – even when it isn’t their fault. “I’m so sorry, but I think there might be a small problem…”",
+"<b>Understatement</b>: “a bit” often means “very”. “It’s a bit chilly” can mean “I’m freezing to death.”",
+"A waiter asks: “Is everything all right?” Many Brits say “Lovely, thanks!” – even when it isn’t. Then they write a long review online.",
+"Magic formulas: <b>I’m sorry to bother you, but…</b> · <b>It doesn’t seem to be working</b> · <b>Would it be possible to…?</b>",
+"Decoder: “I’ll bear it in mind” = I’ll probably forget it. “With the greatest respect…” = I think you’re wrong. “Interesting…” = I have doubts."
+],
+dialogues:[
+{title:"The wrong dish",scene:"A pub restaurant. The food arrives.",lines:[
+["Waiter","Here we are – fish and chips.","Bitte schön – Fish and Chips."],
+["You","I’m so sorry, but I think I ordered the pie.","Es tut mir sehr leid, aber ich glaube, ich habe die Pastete bestellt."],
+["Waiter","Oh, apologies! I’ll change it right away.","Oh, Entschuldigung! Ich tausche es sofort um."],
+["You","No problem at all. The fish looks lovely – it just isn’t mine.","Überhaupt kein Problem. Der Fisch sieht toll aus – er gehört nur nicht mir."],
+["Waiter","You’re very kind. The pie will be out in five minutes.","Sehr freundlich. Die Pastete kommt in fünf Minuten."],
+["You","Take your time. I own a restaurant – I know exactly how Friday nights feel.","Lassen Sie sich Zeit. Ich habe ein Restaurant – ich weiß genau, wie sich Freitagabende anfühlen."]
+]},
+{title:"The cold room",scene:"Hotel reception, 11 pm.",lines:[
+["You","Hello, I’m sorry to bother you. The heating in my room doesn’t seem to be working.","Hallo, entschuldigen Sie die Störung. Die Heizung in meinem Zimmer scheint nicht zu funktionieren."],
+["Receptionist","Oh dear. Have you tried the switch by the window?","Oje. Haben Sie den Schalter beim Fenster probiert?"],
+["You","Yes, I’ve tried everything – the switch, the thermostat and some very polite words.","Ja, ich habe alles probiert – den Schalter, das Thermostat und ein paar sehr höfliche Worte."],
+["Receptionist","I’m terribly sorry. I’ll send someone up straight away. Or would you prefer a different room?","Das tut mir schrecklich leid. Ich schicke sofort jemanden hinauf. Oder hätten Sie lieber ein anderes Zimmer?"],
+["You","If it’s warmer than the North Pole, yes, please.","Wenn es wärmer ist als am Nordpol, gerne."],
+["Receptionist","Room 214 is lovely and warm. And breakfast is on us tomorrow.","Zimmer 214 ist schön warm. Und das Frühstück geht morgen auf uns."],
+["You","Now that is excellent customer service.","Also das ist ausgezeichneter Kundenservice."]
+]}],
+phrases:[
+["I’m sorry to bother you, but…","Entschuldigen Sie die Störung, aber …"],
+["I think there might be a small problem.","Ich glaube, es gibt ein kleines Problem."],
+["It doesn’t seem to be working.","Es scheint nicht zu funktionieren."],
+["I think I ordered…","Ich glaube, ich habe … bestellt."],
+["Would it be possible to…?","Wäre es möglich, …?"],
+["Would you mind having a look?","Könnten Sie bitte nachsehen?"],
+["It’s a bit chilly in here.","Es ist ein bisschen frisch hier."],
+["No problem at all.","Überhaupt kein Problem."],
+["That’s very kind of you.","Das ist sehr nett von Ihnen."]
+],
+quiz:[
+{q:"You received the wrong dish. The most British way to begin:",o:["I’m so sorry, but I think I ordered the pie.","Excuse me, you made a mistake.","This is not what I ordered."],a:0,ex:"Apology + “I think” = polite and soft. Perfectly British.",w:{1:"Grammatically fine, but it blames the waiter directly.",2:"Correct English, but it sounds cold and direct in Britain."}},
+{q:"A British guest says: “It’s a bit chilly in here.” They probably mean:",o:["It’s really cold – please do something.","The temperature is perfect.","It’s slightly cooler than outside."],a:0,ex:"Understatement: “a bit” often means “very”.",w:{1:"“Chilly” means cold, so it isn’t perfect.",2:"Usually much more than “slightly” – it’s a polite complaint."}},
+{q:"Your colleague says: “I’ll bear it in mind.” Often this really means:",o:["I probably won’t do it.","I’ll definitely do it tomorrow.","I didn’t understand you."],a:0,ex:"Polite British code for “thanks, but probably not”.",w:{1:"Rarely – it’s usually a polite “maybe not”.",2:"They understood – they’re just being polite."}},
+{q:"“With the greatest respect…” usually introduces:",o:["a disagreement","a compliment","a thank-you"],a:0,ex:"A very polite warning: I’m about to say you are wrong.",w:{1:"Despite the friendly words – usually not a compliment.",2:"No thank-you follows – a “but” does."}},
+{q:"The heating doesn’t work. A polite start at reception:",o:["I’m sorry to bother you, but…","I must complain hard, because…","Sorry for disturb you, but…"],a:0,ex:"The perfect polite opener.",w:{1:"Too dramatic – and “complain hard” is not natural.",2:"After “for” you need -ing: Sorry for disturbing you."}},
+{q:"The heating ___ to be working.",o:["doesn’t seem","isn’t seem","don’t seem"],a:0,ex:"“Seem” is a normal verb: does / doesn’t seem.",w:{1:"Never “is + seem” – seem needs do/does.",2:"“The heating” is singular → doesn’t."}},
+{q:"The waiter asks: “Is everything all right with your meal?” Everything is fine. Natural answer:",o:["Lovely, thank you.","Yes, everything is right.","It is all right with my meal."],a:0,ex:"Short, warm and very British.",w:{1:"“Right” here sounds like “correct” – use “lovely” or “great”.",2:"Repeats the question word for word – unnatural."}},
+{q:"“Would it be possible to…?” is:",o:["a very polite way to ask for something","a way to ask if something is legal","a phrase only used on the phone"],a:0,ex:"Super polite request – useful everywhere.",w:{1:"Not about laws – it’s about requests.",2:"You can use it anywhere – face to face, too."}}
+]},
+
+/* ---------- 8 BOXING DAY & NYE ---------- */
+{icon:"🎆",title:"Boxing Day Sales & New Year’s Eve",sub:"Smart shopping in the sales, fireworks on the Thames and resolutions.",
+notes:[
+"<b>Boxing Day</b> (26 December) is a holiday – and the start of the big <b>sales</b>. Some people queue in the early morning.",
+"<b>40% off</b> = 40% cheaper. <b>Buy one, get one free</b> = zwei zum Preis von einem.",
+"Keep your <b>receipt</b> (Kassenbon). Careful: a <b>recipe</b> is for cooking!",
+"<b>New Year’s Eve</b> fireworks by the Thames are spectacular – but you need a ticket for the best viewing areas. At midnight people count down and sing “Auld Lang Syne”.",
+"<b>New Year’s resolutions</b> = gute Vorsätze. Plans with “going to”: “I’m going to speak English every day.”"
+],
+dialogues:[
+{title:"The perfect coat",scene:"A department store on Oxford Street, 26 December.",lines:[
+["You","Excuse me, is this coat in the sale?","Entschuldigung, ist dieser Mantel reduziert?"],
+["Assistant","Yes, it’s forty percent off.","Ja, er ist um vierzig Prozent reduziert."],
+["You","Lovely. Do you have it in a smaller size? I’m small, but my taste is big.","Wunderbar. Haben Sie ihn in einer kleineren Größe? Ich bin klein, aber mein Geschmack ist groß."],
+["Assistant","Ha! I’ll check in the back. The fitting rooms are over there.","Ha! Ich sehe hinten nach. Die Umkleiden sind dort drüben."],
+["You","(later) It fits like a glove. Can I return it if I change my mind?","(später) Er passt wie angegossen. Kann ich ihn zurückgeben, wenn ich es mir anders überlege?"],
+["Assistant","Yes, within thirty days. Just keep your receipt.","Ja, innerhalb von dreißig Tagen. Bewahren Sie einfach den Kassenbon auf."],
+["You","I won’t change my mind. This coat and I are meant to be.","Ich überlege es mir nicht anders. Dieser Mantel und ich sind füreinander bestimmt."]
+]},
+{title:"Resolutions",scene:"New Year’s Eve, waiting for the fireworks by the river.",lines:[
+["Friend","Have you made any New Year’s resolutions?","Hast du gute Vorsätze fürs neue Jahr?"],
+["You","Two. I’m going to speak English every day, and I’m going to stop eating dessert first.","Zwei. Ich werde jeden Tag Englisch sprechen und aufhören, die Nachspeise zuerst zu essen."],
+["Friend","Which one will last longer?","Welcher wird länger halten?"],
+["You","Honestly? The English. The dessert doesn’t stand a chance.","Ehrlich? Das Englisch. Die Nachspeise hat keine Chance."],
+["Friend","Ten, nine, eight… Happy New Year!","Zehn, neun, acht … Frohes neues Jahr!"],
+["You","Happy New Year! What a way to start the year.","Frohes neues Jahr! Was für ein Jahresbeginn."]
+]}],
+phrases:[
+["Is this in the sale?","Ist das reduziert?"],
+["Do you have it in a smaller size?","Haben Sie das in einer kleineren Größe?"],
+["Where are the fitting rooms?","Wo sind die Umkleidekabinen?"],
+["It fits like a glove.","Es passt wie angegossen."],
+["Can I return it if I change my mind?","Kann ich es zurückgeben, wenn ich es mir anders überlege?"],
+["Could I have a gift receipt?","Könnte ich einen Geschenkbon haben?"],
+["I’m going to… (resolution)","Ich habe vor, … (Vorsatz)"],
+["It doesn’t stand a chance.","Es hat keine Chance."],
+["Happy New Year!","Frohes neues Jahr!"]
+],
+quiz:[
+{q:"Boxing Day is on…",o:["26 December","24 December","31 December"],a:0,ex:"The day after Christmas Day.",w:{1:"24 December is Christmas Eve.",2:"31 December is New Year’s Eve."}},
+{q:"“It’s 40% off” means:",o:["The price is 40% lower.","You pay 40% extra.","40% of the items are sold out."],a:0,ex:"Off = reduced by.",w:{1:"The opposite – it’s a discount.",2:"Nothing about stock – it’s about price."}},
+{q:"Where can you try on clothes?",o:["in the fitting room","in the try room","in the dressing cabin"],a:0,ex:"Fitting room (also: changing room).",w:{1:"Not an English expression.",2:"A translation of “Umkleidekabine” – not used in English."}},
+{q:"“It fits like a glove” means:",o:["It fits perfectly.","It is too tight.","It is made of leather."],a:0,ex:"Passt wie angegossen.",w:{1:"Gloves fit closely – but the idiom means “perfect”.",2:"It’s an image, not about material."}},
+{q:"Next year I ___ speak English every day. (a plan)",o:["am going to","going to","am go to"],a:0,ex:"Plans: am/is/are + going to + verb.",w:{1:"The “am” is missing.",2:"Needs “going”: am going to."}},
+{q:"To return something, the shop usually asks for your…",o:["receipt","recipe","menu"],a:0,ex:"Receipt (the “p” is silent!) = Kassenbon.",w:{1:"A recipe is for cooking – a classic mix-up!",2:"A menu is in a restaurant."}},
+{q:"“Can I return it if I change my mind?” asks about:",o:["bringing it back and getting your money back","exchanging opinions with the shop assistant","coming back to the shop tomorrow"],a:0,ex:"Return = zurückgeben. Change my mind = es mir anders überlegen.",w:{1:"“Change my mind” is about your decision, not a discussion.",2:"It’s about the product, not your visit."}},
+{q:"“The dessert doesn’t stand a chance” means:",o:["She will definitely eat the dessert.","The dessert is not good enough.","The dessert is too expensive."],a:0,ex:"Funny way to say: my resolution about dessert will fail immediately.",w:{1:"Nothing about quality – she can’t resist it.",2:"Price has nothing to do with it."}}
+]}
+];
+
+/* ---------- CRACKER JOKES ---------- */
+const JOKES=[
+["What do you call a deer with no eyes?","<b>No idea!</b> – sounds like “no-eye deer” (a deer without eyes)."],
+["Why did the turkey join the band?","<b>Because it had the drumsticks.</b> – “drumstick” = Trommelstock AND the leg of a turkey."],
+["What do you call an old snowman?","<b>Water.</b> – old snowmen melt!"],
+["Why are Christmas trees bad at knitting?","<b>They always drop their needles.</b> – “needles” = Nadeln (knitting) AND Tannennadeln."],
+["What’s the most popular wine at Christmas?","<b>“I don’t like Brussels sprouts!”</b> – “whine” (jammern) sounds like “wine”."],
+["What do you get if you eat Christmas decorations?","<b>Tinsel-itis.</b> – sounds like “tonsillitis” (Mandelentzündung)."],
+["Why did the scone go to the doctor?","<b>It was feeling crumby.</b> – “crumby” (voller Krümel) sounds like “crummy” (mies)."],
+["What did one plate say to the other?","<b>Dinner is on me!</b> – “on me” = ich lade ein AND literally on top of the plate."]
+];
+
+/* ---------- SENTENCE BUILDERS ---------- */
+const BUILDERS=[
+{title:"🥂 Build a toast",note:"Choose one block from each column – every combination is correct. Then say it out loud with a raised glass!",
+cols:[
+["Opening",["I’d like to propose a toast to","Let’s raise our glasses to","Here’s to"]],
+["Who",["our wonderful host,","new friends,","everyone at this table,"]],
+["Why",["who made this evening unforgettable.","who welcomed a stranger like family.","who taught me that sprouts aren’t so bad."]]
+]},
+{title:"🎭 Give your opinion like a critic",note:"Combine freely – all sentences are grammatically correct. Which one is true for you?",
+cols:[
+["Start",["Honestly,","If you ask me,","To be fair,"]],
+["Topic",["the show","the food","London at Christmas"]],
+["Verdict",["was absolutely magical.","was better than I expected.","was a little overrated.","didn’t quite work for me."]]
+]},
+{title:"💼 Tell your story",note:"Build a sentence about your work. Mix and match – then add one more sentence of your own.",
+cols:[
+["Start",["What I love about my job is","The hardest part of my job is","People are often surprised by"]],
+["Content",["the energy of a full restaurant","the moment a guest comes back","the long hours before holidays"]],
+["Ending",["– it keeps me young.","– it makes everything worth it.","– but I wouldn’t change a thing."]]
+]}
+];
+
+/* ---------- ROLE PLAYS ---------- */
+const ROLES=[
+["🫖 Afternoon tea","You and your teacher have afternoon tea. Order, ask for hot water, and discuss: cream first or jam first?",["Book / confirm the table","Choose a tea and explain why","Take a side – or stay diplomatically neutral"],"Use: That would be lovely · This is my treat"],
+["⛸️ On the ice","You fall on the ice. A stranger helps you. Make it a funny, friendly conversation.",["Say you’re fine (with humour)","Ask if they come here often","Suggest mulled wine afterwards"],"Use: Only my pride is hurt · Fancy…?"],
+["🎭 Box office","Buy theatre tickets for tonight. The only seat left has a restricted view.",["Ask about seats and prices","Ask what “restricted” means","Negotiate politely – or accept with a joke"],"Use: Have you got any tickets left…?"],
+["🎭 Interval","Your neighbour asks your opinion after the first half.",["Give one positive and one negative point","Ask about their opinion","Stop them before a spoiler"],"Use: To be honest… · It grew on me · No spoilers!"],
+["🍺 Pub quiz","Locals invite you to their team. Introduce yourself and suggest a team name.",["Accept the invitation","Say what your specialist subject is","Show how sure you are about an answer"],"Use: I’d love to · I’d bet my restaurant on it"],
+["🎄 Christmas guest","You arrive at a British home with a gift and stay for dinner.",["Greet and give your gift","Compliment the food (as a professional!)","Propose a toast"],"Use: Thank you for having me · I’d like to propose a toast"],
+["💼 What do you do?","A guest at a party asks about your job. Tell your story in 5 sentences.",["Say what you do and where","One thing you love, one thing that’s hard","One surprising fact about Chinese food"],"Use: I run… · What I love about it is… · I used to…"],
+["🙃 Polite complaint","Your hotel room is cold and noisy. Complain the British way.",["Start with an apology","Describe the problem with understatement","Ask for a solution politely"],"Use: I’m sorry to bother you · doesn’t seem to · Would it be possible…?"],
+["🛍️ Boxing Day","Buy a coat in the sales. Ask about size, discount and returns.",["Ask if it’s in the sale","Ask for another size and try it on","Ask about returning it"],"Use: Is this in the sale? · It fits like a glove"],
+["🎆 Midnight","It’s New Year’s Eve. Tell a friend your three resolutions for next year.",["Three plans with “going to”","Which one will be the hardest?","Wish them a happy new year"],"Use: I’m going to… · doesn’t stand a chance"]
+];
+
+/* ================= AUDIO ================= */
+let rate=0.95, voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>x.lang==="en-GB"&&/female|Serena|Kate|Libby|Sonia|Martha/i.test(x.name))||v.find(x=>x.lang==="en-GB")||v.find(x=>x.lang&&x.lang.startsWith("en"))||null;}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function clean(t){return t.replace(/<[^>]+>/g,"").replace(/\(.*?\)/g,"").replace(/[“”]/g,"");}
+function say(t){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();speakQueue([t]);}
+function speakQueue(arr){arr.forEach(t=>{const u=new SpeechSynthesisUtterance(clean(t));u.lang="en-GB";if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u);});}
+const SAY=[];function reg(t){SAY.push(t);return SAY.length-1;}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b){say(SAY[+b.dataset.s]);}const a=e.target.closest("[data-all]");if(a){speechSynthesis.cancel();speakQueue(JSON.parse(a.dataset.all).map(i=>SAY[i]));}});
+
+/* ================= STATE / UI ================= */
+let autoNext=true, cur={type:"m",i:0,tab:"learn"};
+const $=s=>document.querySelector(s);
+$("#btnDe").onclick=()=>{document.body.classList.toggle("showDe");$("#btnDe").classList.toggle("on");};
+$("#btnNormal").onclick=()=>{rate=0.95;$("#btnNormal").classList.add("on");$("#btnSlow").classList.remove("on");};
+$("#btnSlow").onclick=()=>{rate=0.7;$("#btnSlow").classList.add("on");$("#btnNormal").classList.remove("on");};
+$("#btnStop").onclick=()=>{if("speechSynthesis" in window)speechSynthesis.cancel();};
+$("#mAuto").onclick=()=>{autoNext=true;$("#mAuto").classList.add("on");$("#mExpl").classList.remove("on");};
+$("#mExpl").onclick=()=>{autoNext=false;$("#mExpl").classList.add("on");$("#mAuto").classList.remove("on");};
+
+function setColor(i){const c=COLORS[i%COLORS.length];document.documentElement.style.setProperty("--accent",`var(${c[0]})`);document.documentElement.style.setProperty("--accent-l",`var(${c[1]})`);}
+
+function chips(){
+  let h=MODULES.map((m,i)=>`<button class="chip ${cur.type==="m"&&cur.i===i?"on":""}" data-m="${i}">${m.icon} ${m.title}</button>`).join("");
+  h+=`<button class="chip extra ${cur.type==="jokes"?"on":""}" data-x="jokes">🎉 Cracker Jokes</button>`;
+  h+=`<button class="chip extra ${cur.type==="build"?"on":""}" data-x="build">🧩 Sentence Builder</button>`;
+  h+=`<button class="chip extra ${cur.type==="roles"?"on":""}" data-x="roles">🎬 Role-Plays</button>`;
+  $("#chips").innerHTML=h;
+  document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{cur={type:"m",i:+b.dataset.m,tab:"learn"};render();});
+  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{cur={type:b.dataset.x};render();});
+}
+
+function render(){
+  SAY.length=0;chips();
+  if(cur.type==="m")renderModule();
+  else if(cur.type==="jokes")renderJokes();
+  else if(cur.type==="build")renderBuild();
+  else renderRoles();
+}
+
+function renderModule(){
+  const m=MODULES[cur.i];setColor(cur.i);
+  let h=`<div class="card"><div class="mhead"><div class="micon">${m.icon}</div><div><h2>${m.title}</h2><p>${m.sub}</p></div></div>
+  <div class="tabs">
+   <button class="tab ${cur.tab==="learn"?"on":""}" data-t="learn">📖 Learn &amp; Listen</button>
+   <button class="tab ${cur.tab==="phr"?"on":""}" data-t="phr">✨ Key Phrases</button>
+   <button class="tab ${cur.tab==="quiz"?"on":""}" data-t="quiz">🎯 Quiz (${m.quiz.length})</button>
+  </div><div id="body"></div></div>`;
+  $("#main").innerHTML=h;
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{cur.tab=b.dataset.t;renderModule();});
+  const body=$("#body");
+  if(cur.tab==="learn"){
+    let x=`<h3>Good to know</h3><ul class="notes">${m.notes.map(n=>`<li>${n}</li>`).join("")}</ul>`;
+    m.dialogues.forEach(d=>{
+      const ids=d.lines.map(l=>reg(l[1]));
+      x+=`<div class="dlg"><div class="dlg-top"><b>💬 ${d.title}</b><button class="playall" data-all='${JSON.stringify(ids)}'>▶ Play dialogue</button></div><div class="scene">${d.scene}</div>`;
+      d.lines.forEach((l,k)=>{x+=`<div class="line"><div class="who ${l[0]==="You"?"you":""}">${l[0]}</div><div class="txt">${l[1]}<div class="de">${l[2]}</div></div><button class="spk" data-s="${ids[k]}" title="Listen">🔈</button></div>`;});
+      x+="</div>";
+    });
+    body.innerHTML=x;
+  }else if(cur.tab==="phr"){
+    body.innerHTML=`<h3>Phrases to steal</h3><div class="phr">${m.phrases.map(p=>`<div class="ph"><button class="spk" data-s="${reg(p[0])}">🔈</button><div><span class="en">${p[0]}</span><small class="de">${p[1]}</small></div></div>`).join("")}</div>`;
+  }else{startQuiz(body,m);}
+}
+
+/* ================= QUIZ ================= */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function startQuiz(box,m){
+  const st={n:0,score:0,list:m.quiz};
+  function show(){
+    if(st.n>=st.list.length){
+      const pct=Math.round(st.score/st.list.length*100);
+      const msg=pct>=90?"Outstanding – London is ready for you.":pct>=70?"Very good – a little polish and you’ll shine.":"Good start – try again and watch the explanations.";
+      box.innerHTML=`<div class="done"><div class="big">${st.score} / ${st.list.length}</div><p>correct at the first try · ${msg}</p><button class="next" id="again">↻ Try again</button></div>`;
+      $("#again").onclick=()=>startQuiz(box,m);return;
+    }
+    const q=st.list[st.n];let first=true;
+    const order=shuffle(q.o.map((t,i)=>i));
+    box.innerHTML=`<div class="qbar"><span>Question ${st.n+1} / ${st.list.length}</span><div class="prog"><i style="width:${st.n/st.list.length*100}%"></i></div><span>✓ ${st.score}</span></div>
+    <div class="q">${q.q}</div><div class="opts">${order.map(i=>`<button class="opt" data-i="${i}">${q.o[i]}</button>`).join("")}</div><div class="fb" id="fb"></div><div id="nx"></div>`;
+    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i,fb=$("#fb");
+      if(i===q.a){
+        if(first)st.score++;
+        b.classList.add("ok");box.querySelectorAll(".opt").forEach(o=>o.disabled=true);
+        fb.className="fb ok";fb.innerHTML="✓ "+q.ex;
+        if(autoNext){setTimeout(()=>{st.n++;show();},1900);}
+        else{$("#nx").innerHTML=`<button class="next">Next →</button>`;$("#nx .next").onclick=()=>{st.n++;show();};}
+      }else{
+        first=false;b.classList.add("no");b.disabled=true;
+        fb.className="fb no";fb.innerHTML="✗ "+((q.w&&q.w[i])||"Not quite – try again.")+" <i>Try again.</i>";
+      }
+    });
+  }
+  show();
+}
+
+/* ================= EXTRAS ================= */
+function renderJokes(){
+  setColor(2);
+  $("#main").innerHTML=`<div class="card"><div class="mhead"><div class="micon">🎉</div><div><h2>Cracker Jokes</h2><p>The worse the joke, the louder the groan – and the better the fun. Click a card to see the answer and why it’s funny.</p></div></div>
+  <div class="flip-grid" style="margin-top:14px">${JOKES.map(j=>`<div class="flip"><div class="flip-in"><div class="face front"><span class="en">${j[0]}</span><small>Click to reveal</small></div><div class="face back">${j[1]}</div></div></div>`).join("")}</div>
+  <h3>Your turn</h3><ul class="notes"><li>Read a joke out loud at the table – slowly, with a serious face. Then wait for the groan.</li><li>Typical reactions: <b>“Oh no, that’s terrible!”</b> · <b>“That’s so bad it’s good.”</b> · <b>“Who writes these?”</b></li></ul></div>`;
+  document.querySelectorAll(".flip").forEach(f=>f.onclick=()=>f.classList.toggle("on"));
+}
+
+function renderBuild(){
+  setColor(4);
+  let h=`<div class="card"><div class="mhead"><div class="micon">🧩</div><div><h2>Sentence Builder</h2><p>Big thoughts with simple blocks. You choose the meaning – the grammar is always right.</p></div></div>`;
+  BUILDERS.forEach((b,bi)=>{
+    h+=`<h3>${b.title}</h3><div class="cols">${b.cols.map((c,ci)=>`<div class="col"><h4>${c[0]}</h4>${c[1].map((t,ti)=>`<button class="blk ${ti===0?"on":""}" data-b="${bi}" data-c="${ci}" data-k="${ti}">${t}</button>`).join("")}</div>`).join("")}</div>
+    <div class="result"><button class="spk" id="say${bi}">🔈</button><span id="res${bi}"></span></div><p class="bnote">${b.note}</p>`;
+  });
+  $("#main").innerHTML=h+"</div>";
+  const sel=BUILDERS.map(b=>b.cols.map(()=>0));
+  function upd(bi){const t=BUILDERS[bi].cols.map((c,ci)=>c[1][sel[bi][ci]]).join(" ");$("#res"+bi).textContent=t;$("#say"+bi).onclick=()=>say(t);}
+  BUILDERS.forEach((b,bi)=>upd(bi));
+  document.querySelectorAll(".blk").forEach(x=>x.onclick=()=>{const bi=+x.dataset.b,ci=+x.dataset.c;sel[bi][ci]=+x.dataset.k;document.querySelectorAll(`.blk[data-b="${bi}"][data-c="${ci}"]`).forEach(y=>y.classList.remove("on"));x.classList.add("on");upd(bi);});
+}
+
+function renderRoles(){
+  setColor(3);
+  $("#main").innerHTML=`<div class="card"><div class="mhead"><div class="micon">🎬</div><div><h2>Role-Plays</h2><p>Ten scenes to act out. Be yourself – witty, confident, a little cheeky.</p></div></div><div style="margin-top:14px">
+  ${ROLES.map(r=>`<div class="role"><b>${r[0]}</b><div>${r[1]}</div><ul>${r[2].map(t=>`<li>${t}</li>`).join("")}</ul><div class="tip">💡 ${r[3]}</div></div>`).join("")}</div></div>`;
+}
+
+render();
+</script>
+</body>
+</html>
